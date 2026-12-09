@@ -65,7 +65,7 @@ const articles: Article[] = [
     publishedAt: '2026-10-30',
     readingTime: '3 min',
     excerpt:
-      'An AGENTS.md template from my projects: state the outcome, check what the data actually covers, and keep every change verifiable.',
+      'An AGENTS.md template from my projects: state the outcome, check what the data covers, and keep every change verifiable.',
     excerptLink: { text: 'An AGENTS.md template', href: '/templates/AGENTS.md' },
     download: { href: '/templates/AGENTS.md', filename: 'AGENTS.md' },
     tldr: [
@@ -76,7 +76,7 @@ const articles: Article[] = [
     body: [
       {
         type: 'p',
-        text: 'Over the last few projects, I kept running into the same failure modes across coding, analysis, and maintenance work, so I wrote down ten working principles in a starter AGENTS.md file. Each principle tries to make the expected result, the likely failure mode, and the check explicit.',
+        text: 'I wrote down the working agreements from my projects as ten principles and a starter AGENTS.md. They apply to coding, analysis, and maintenance work, and each one makes the expected result, the likely failure mode, and the check explicit.',
       },
       {
         type: 'table',
@@ -156,7 +156,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'The best comparison comes from outside the twelve. In 39 of the 65 years from 1960 to 2024 there were no El Niño conditions from June to April, and ten of the twelve episodes beat the median of those ordinary years over the same calendar window. Swapping each episode for a random ordinary year, an average as large as +16.7 turns up about once in a thousand draws. Small-sample tests agree on direction, not size: one-sided sign and Wilcoxon tests give 0.073 and 0.010, and 90% intervals run from about +4 to +34 by method. Running 5,000 bootstrap resamples makes that interval reproducible, though it obviously does not add any new episodes.',
+        text: 'The best comparison comes from outside the twelve. In 39 of the 65 years from 1960 to 2024 there were no El Niño conditions from June to April, and ten of the twelve episodes beat the median of those ordinary years over the same calendar window. Swapping each episode for a random ordinary year, an average as large as +16.7 turns up about once in a thousand draws. Small-sample tests agree on direction, not size: one-sided sign and Wilcoxon tests give 0.073 and 0.010, and 90% intervals run from about +4 to +34 by method. Running 5,000 bootstrap resamples makes that interval reproducible, though it does not add any new episodes.',
       },
       {
         type: 'p',
@@ -235,7 +235,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Then there is the date everyone lines events up on, which nobody could have traded. Studies of El Niño align events on the peak, but the peak is only visible after it has passed. In a replay that used only the data available in each month, the rule that confirms a peak, a half-degree fall from the high, fired two to three months after the real peak, and entering on that confirmation did clearly worse on the same events than a simple calendar rule. The system keeps two dates for that reason. The peak is fine for describing history, whereas a trading rule can only act after an event is detectable and the data is actually published. Every input carries both its publication time and the time I captured it. The price result in the first row is anchored on the peak, which makes it a description of history rather than a rule anyone could have followed. The futures result needs its own caveats said out loud: I knew which years were event years before it ran, and subtracting a broad metals index roughly halves the event-year return, which says part of it was a general commodity rally.',
+        text: 'Then there is the date everyone lines events up on, which nobody could have traded. Studies of El Niño align events on the peak, but the peak is only visible after it has passed. In a replay that used only the data available in each month, the rule that confirms a peak, a half-degree fall from the high, fired two to three months after the real peak, and entering on that confirmation did clearly worse on the same events than a simple calendar rule. The system keeps two dates for that reason. The peak is fine for describing history, whereas a trading rule can only act after an event is detectable and the data is published. Every input carries both its publication time and the time I captured it. The price result in the first row is anchored on the peak, which makes it a description of history rather than a rule anyone could have followed. The futures result needs its own caveats said out loud: I knew which years were event years before it ran, and subtracting a broad metals index roughly halves the event-year return, which says part of it was a general commodity rally.',
       },
       {
         type: 'p',
@@ -295,7 +295,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'A precise overall score can conceal an uncertain estimate for a small slice. In an evaluation set of 2,000 items, a 5% slice holds 100. At an accuracy near 55%, the standard error on that slice is about five points; a 95% interval runs roughly ten points either side, wide enough to hide the regression in the table. This shows up in real systems too. Oakden-Rayner and colleagues called it hidden stratification in medical imaging, where models with strong overall scores failed on clinically important subsets by more than 20%. Fixing the sampling is straightforward: oversample the critical slice so it has its own reliable estimate, reweight back to get the population score, and report both with confidence intervals.',
+        text: 'A precise overall score can conceal an uncertain estimate for a small slice. In an evaluation set of 2,000 items, a 5% slice holds 100. At an accuracy near 55%, the standard error on that slice is about five points; a 95% interval runs roughly ten points either side, wide enough to hide the regression in the table. This shows up in real systems too. Oakden-Rayner and colleagues called it hidden stratification in medical imaging, where models with strong overall scores failed on clinically important subsets, with gaps above 20% on some subsets. Fixing the sampling is straightforward: oversample the critical slice so it has its own reliable estimate, reweight back to get the population score, and report both with confidence intervals.',
       },
       {
         type: 'p',
@@ -307,7 +307,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Before reading an offline readout, I ask for four things: the population and slices (and how they differ from live launch traffic), the baseline and whether it holds anything fixed that the launch will not, one primary metric with its denominator and known blind spots, and guardrails with a failure mode, a threshold, and a real consequence when crossed. “Escalate for review” is a consequence; “note it” is not. Offline wins are still useful once they are framed that way, because then they are concrete claims you can actually check.',
+        text: 'Before reading an offline readout, I ask for four things: the population and slices (and how they differ from live launch traffic), the baseline and whether it holds anything fixed that the launch will not, one primary metric with its denominator and known blind spots, and guardrails with a failure mode, a threshold, and a real consequence when crossed. “Escalate for review” is a consequence; “note it” is not. Offline wins are still useful once they are framed that way, because then they are concrete claims you can check.',
       },
     ],
     sources: [
@@ -365,7 +365,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Before repeating a creative finding, I try to pin down which of the three claims is actually being made. If it is a tagging claim, I want per-tag agreement and sample size. If it is a prediction, I want to see it beat a baseline that already includes delivery context. And if it is a causal claim, I want to see the random assignment behind it.',
+        text: 'Before repeating a creative finding, I try to pin down which of the three claims is being made. If it is a tagging claim, I want per-tag agreement and sample size. If it is a prediction, I want to see it beat a baseline that already includes delivery context. And if it is a causal claim, I want to see the random assignment behind it.',
       },
     ],
     sources: [
@@ -427,7 +427,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'The disagreements between the judge and human raters are where the real signal is, and the direction of those misses tells you what to fix. Where the judge is more generous than people, you are looking at the failures it will let through, usually fluent answers that miss the task. Where it is harsher, the rubric is often underspecified, and two people disagreeing on one item is a reason to rewrite the rubric, not to average them. What you end up with is a decision about which errors the judge may grade alone and which go to a person regardless of score. The “Trust or Escalate” work does the same thing formally: the judge abstains and escalates when its confidence is too low to hold agreement with people above a target. A judge that handles the routine, high-volume cases and escalates uncertain ones is genuinely useful. Trusting it everywhere on the strength of one overall agreement number leaves a hole in the release gate.',
+        text: 'The disagreements between the judge and human raters are where the real signal is, and the direction of those misses tells you what to fix. Where the judge is more generous than people, you are looking at the failures it will let through, usually fluent answers that miss the task. Where it is harsher, the rubric is often underspecified, and two people disagreeing on one item is a reason to rewrite the rubric, not to average them. What you end up with is a decision about which errors the judge may grade alone and which go to a person regardless of score. The “Trust or Escalate” work does the same thing formally: the judge abstains and escalates when its confidence is too low to hold agreement with people above a target. A judge that handles the routine, high-volume cases and escalates uncertain ones is worth having. Trusting it everywhere on the strength of one overall agreement number leaves a hole in the release gate.',
       },
       {
         type: 'p',
