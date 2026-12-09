@@ -243,6 +243,28 @@ h4 {
   justify-content: space-between;
 }
 
+.subhead__meta {
+  align-items: baseline;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.subhead__stat {
+  color: var(--clr-muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.subhead__sep {
+  color: var(--clr-border-strong);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
 .subhead__lede {
   color: var(--clr-muted);
   font-size: 1rem;
@@ -875,6 +897,11 @@ td {
 .paper__pub {
   color: var(--clr-muted);
   font-size: 0.95rem;
+}
+
+.paper__citations {
+  font-style: normal;
+  white-space: nowrap;
 }
 
 .paper__links {

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getPath, getSite, getTestimonials } from '@/lib/portfolio';
+import { formatCitations, getTotalCitations } from '@/lib/scholar';
 import { getFeaturedWork, getShowcaseWork, getWorkBySlug } from '@/lib/work';
 import { articleHref, getListedArticles } from '@/lib/writing';
 import CareerPath from './components/CareerPath/CareerPath';
@@ -20,6 +21,7 @@ export default function Home() {
   const cases = featured.filter((item) => !showcased.has(item.slug));
   const articles = getListedArticles().slice(0, 4);
   const lab = getWorkBySlug('creative-evidence-lab');
+  const totalCitations = getTotalCitations();
 
   return (
     <>
@@ -152,15 +154,29 @@ export default function Home() {
 
             <div className="subhead subhead--split subhead--stories" id="research">
               <h3 className="subhead__title">Published research</h3>
-              {site.social.googleScholar && (
-                <a
-                  className="arrowlink"
-                  href={site.social.googleScholar}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Scholar →
-                </a>
+              {(totalCitations !== null || site.social.googleScholar) && (
+                <span className="subhead__meta">
+                  {totalCitations !== null && (
+                    <>
+                      <span className="subhead__stat">{formatCitations(totalCitations)}</span>
+                      {site.social.googleScholar && (
+                        <span className="subhead__sep" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                    </>
+                  )}
+                  {site.social.googleScholar && (
+                    <a
+                      className="arrowlink"
+                      href={site.social.googleScholar}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Google Scholar →
+                    </a>
+                  )}
+                </span>
               )}
             </div>
             <Papers compact heading="h4" />

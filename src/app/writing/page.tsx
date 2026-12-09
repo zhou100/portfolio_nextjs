@@ -6,6 +6,7 @@ import {
   getListedArticles,
 } from '@/lib/writing';
 import { getOgImage, getSite } from '@/lib/portfolio';
+import { formatCitations, getTotalCitations } from '@/lib/scholar';
 import { getWorkBySlug } from '@/lib/work';
 import MarketStories from '../components/Writing/MarketStories';
 import Papers from '../components/Writing/Papers';
@@ -29,6 +30,7 @@ export default function WritingIndex() {
   const published = getListedArticles();
   // At most three. A list of promises is not a body of work.
   const next = getDraftingArticles().slice(0, 3);
+  const totalCitations = getTotalCitations();
 
   return (
     <>
@@ -115,15 +117,29 @@ export default function WritingIndex() {
         <div className="wrap">
           <div className="subhead subhead--split">
             <h2 className="subhead__title">Research</h2>
-            {site.social.googleScholar && (
-              <a
-                className="arrowlink"
-                href={site.social.googleScholar}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google Scholar →
-              </a>
+            {(totalCitations !== null || site.social.googleScholar) && (
+              <span className="subhead__meta">
+                {totalCitations !== null && (
+                  <>
+                    <span className="subhead__stat">{formatCitations(totalCitations)}</span>
+                    {site.social.googleScholar && (
+                      <span className="subhead__sep" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                  </>
+                )}
+                {site.social.googleScholar && (
+                  <a
+                    className="arrowlink"
+                    href={site.social.googleScholar}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google Scholar →
+                  </a>
+                )}
+              </span>
             )}
           </div>
           <Papers />
