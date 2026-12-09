@@ -65,18 +65,18 @@ const articles: Article[] = [
     publishedAt: '2026-10-30',
     readingTime: '3 min',
     excerpt:
-      'An AGENTS.md template drawn from my projects: define the outcome, respect the evidence, and make the work checkable.',
+      'An AGENTS.md template from my projects: state the outcome, check what the data actually covers, and keep every change verifiable.',
     excerptLink: { text: 'An AGENTS.md template', href: '/templates/AGENTS.md' },
     download: { href: '/templates/AGENTS.md', filename: 'AGENTS.md' },
     tldr: [
       'Write down what could go wrong and how to catch it, alongside what you want the AI to do.',
-      'Adapt the ten principles to your project: name the source files, required checks, and operational boundaries.',
-      'The reusable AGENTS.md template is linked below. It sets expectations; it does not guarantee compliance or replace verification.',
+      'Adapt the ten principles to your repo: point to the actual source files, the checks that have to pass, and what needs approval before changing.',
+      'The AGENTS.md template is linked below. It sets expectations, but it will not guarantee compliance or replace checking the work.',
     ],
     body: [
       {
         type: 'p',
-        text: 'I distilled the working agreements from my projects into ten principles and an AGENTS.md template. They apply to coding, analysis, and product maintenance. Each asks what success means, what could go wrong, and how to check.',
+        text: 'Over the last few projects, I kept running into the same failure modes across coding, analysis, and maintenance work, so I wrote down ten working principles in a starter AGENTS.md file. Each principle tries to make the expected result, the likely failure mode, and the check explicit.',
       },
       {
         type: 'table',
@@ -96,11 +96,11 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'I recommend the template as a starting point for making expectations explicit. To use it, name the project’s goal, source files, required checks, and design references. Replace general instructions with checks someone can actually run.',
+        text: 'Use the template as a starting point rather than dropping it in verbatim. Fill in your project’s goal, main source files, required checks, and design docs, and replace general advice with commands someone can actually run.',
       },
       {
         type: 'p',
-        text: 'Add a lasting rule when a problem is likely to recur and the instruction would help prevent it. Keep it specific to the project. For example:',
+        text: 'Only add a permanent rule when a mistake is likely to repeat and a short note would prevent it. Keep rules tied to the repo:',
       },
       {
         type: 'list',
@@ -120,17 +120,17 @@ const articles: Article[] = [
     publishedAt: '2026-10-19',
     readingTime: '2 min',
     excerpt:
-      'Twelve El Niño episodes since 1963 is a small sample, but it is more than one average. What the twelve carry for palm oil, and where they stop.',
+      'Twelve El Niño episodes since 1963 is a small sample, though there is more in those twelve observations than a single average. Here is what they show for palm oil, and where the evidence runs out.',
     relatedWork: 'el-nino-commodities',
     tldr: [
-      'Palm oil beat a metals index six to twelve months after the peak in 9 of 12 El Niño episodes, by about 18% on average. No single episode reverses the direction; the size is uncertain.',
+      'Palm oil beat a metals index six to twelve months after the peak in 9 of 12 El Niño episodes, by about 18% on average. Dropping any one episode leaves the direction intact, though the average size is much less certain.',
       'The strongest evidence comes from the 39 years without an El Niño, which show what an ordinary year looks like.',
       'Stronger episodes did not bring bigger rallies, related oils count once, and most checks were run after the main result was known.',
     ],
     body: [
       {
         type: 'p',
-        text: 'Since 1963 there have been twelve El Niño episodes of moderate strength or more: the Oceanic Niño Index (ONI) stayed at +0.5°C or above for five overlapping seasons and peaked at +1.0°C or higher. In the six to twelve months after the peak, palm oil beat a broad metals index in nine of them, by 16.7 log points (about 18%) on average. Twelve is small, but each episode carries more than its return.',
+        text: 'Since 1963 there have been twelve El Niño episodes of moderate strength or more: the Oceanic Niño Index (ONI) stayed at +0.5°C or above for five overlapping seasons and peaked at +1.0°C or higher. In the six to twelve months after the peak, palm oil beat a broad metals index in nine of them, by 16.7 log points (about 18%) on average. Twelve is a small sample, yet looking at the episodes one by one tells you more than the headline average.',
       },
       {
         type: 'table',
@@ -152,19 +152,19 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Three episodes were falls, none larger than 12 log points. One rise, 1982–83 at +76.5, carries much of the size: without it the average drops to +11.3, while dropping any other episode leaves it between +15.1 and +19.3. The direction rests on no single episode; the size leans on one.',
+        text: 'Three episodes finished lower, none by more than 12 log points. On the upside, 1982–83 (+76.5) does a lot of heavy lifting: take it out and the average falls to +11.3, whereas dropping any other episode keeps it between +15.1 and +19.3. So the positive direction holds up across the sample, while the magnitude depends heavily on one year.',
       },
       {
         type: 'p',
-        text: 'The best comparison comes from outside the twelve. In 39 of the 65 years from 1960 to 2024 there were no El Niño conditions from June to April, and ten of the twelve episodes beat the median of those ordinary years over the same calendar window. Swapping each episode for a random ordinary year, an average as large as +16.7 turns up about once in a thousand draws. Small-sample tests agree on direction, not size: one-sided sign and Wilcoxon tests give 0.073 and 0.010, and 90% intervals run from about +4 to +34 by method. Five thousand bootstrap resamples make that interval reproducible, not the sample larger.',
+        text: 'The best comparison comes from outside the twelve. In 39 of the 65 years from 1960 to 2024 there were no El Niño conditions from June to April, and ten of the twelve episodes beat the median of those ordinary years over the same calendar window. Swapping each episode for a random ordinary year, an average as large as +16.7 turns up about once in a thousand draws. Small-sample tests agree on direction, not size: one-sided sign and Wilcoxon tests give 0.073 and 0.010, and 90% intervals run from about +4 to +34 by method. Running 5,000 bootstrap resamples makes that interval reproducible, though it obviously does not add any new episodes.',
       },
       {
         type: 'p',
-        text: 'Strength and timing complicate the picture. Among the twelve, peak ONI and the return are uncorrelated; seven weak episodes outside them averaged +1.8. In this sample, the threshold distinguishes the groups, but stronger peaks did not bring larger returns. In eight episodes the rise reversed over the following six months. Soybean, coconut and palm kernel oil rose too, but within each episode they move with palm oil, at correlations up to 0.98, so they count once.',
+        text: 'Strength and timing are messier than the headline average suggests. Among the twelve episodes, peak ONI and return have no real correlation, while seven weak episodes outside the group averaged +1.8. Crossing the moderate threshold separates the two groups in this sample, but stronger peaks did not reliably bring bigger rallies. In eight of the twelve episodes, the gains reversed over the following six months. Soybean, coconut, and palm kernel oil rallied alongside palm oil, with within-episode correlations up to 0.98, so treating them as independent confirmations double-counts the same move.',
       },
       {
         type: 'p',
-        text: 'The twelve stop at the peak date, which is only visible afterwards; a rule that waited for confirmation entered two to three months late and did worse. Futures records cover four episodes or fewer, and regional rainfall did not improve palm output forecasts, so the drought I could measure does not explain the move. I ran most checks after seeing the main result; they describe the sample rather than confirm it. Twelve is a small number. It is not one number.',
+        text: 'There are also hard limits on how far this goes. The table aligns on the peak date, which you only know in hindsight; a rule that waited for peak confirmation entered two to three months late and did worse. Futures records cover four episodes or fewer, and regional rainfall did not improve palm output forecasts, so the drought signal I could measure does not explain the price move. I also ran most of these checks after seeing the main result, which makes them a description of the twelve episodes rather than an independent test. Twelve episodes will not give you a clean trading rule, but inspecting them closely still beats reducing them to one average.',
       },
     ],
     sources: [
@@ -189,12 +189,12 @@ const articles: Article[] = [
     publishedAt: '2026-10-16',
     readingTime: '5 min',
     excerpt:
-      'A record El Niño, a trade everyone knows, and a research system that keeps answering “watch.” Split into three testable links, the story mostly fails, and the failures are the useful part.',
+      'With a record El Niño building in late 2026, my weekly research system still says “watch, do not trade.” When you split the familiar palm-oil story into three testable links, most of it does not hold up.',
     relatedWork: 'el-nino-commodities',
     tldr: [
       'The Pacific index sat near +2.2 in early October 2026, a record for the time of year. The weekly evidence card still says watch, not trade.',
       'Taken apart into three testable links, the trade story mostly fails: palm oil rose after past peaks, rainfall did not improve output forecasts, and the effect did not reliably carry into US soybean oil futures.',
-      'Twelve events in sixty years. The peak date is only visible afterwards, so it cannot be traded, and “not supported” is a result worth reporting.',
+      'There have only been twelve moderate-or-stronger events in sixty years, and the peak date is only visible afterwards. Knowing which parts of a trade are not supported is still a useful output.',
     ],
     body: [
       {
@@ -231,19 +231,19 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'The sample is the second problem. Twelve moderate-or-stronger El Niño events have occurred since 1963. Three overlap the US soybean oil futures data I could use, and four overlap Chinese palm oil futures. It is easy to make that look larger. Test twenty-two commodities and you have 264 commodity-events; use monthly returns and you have thousands of rows. None of it creates new El Niño events. The commodities move together and the months inside one event are not independent, so a significance test that treats them as independent is measuring the number of rows, not the amount of knowledge. Every evaluation therefore holds out a whole event, and every result is printed as “k of n events” beside the average. Four out of four is encouraging. It is also four.',
+        text: 'The sample is the second problem. Twelve moderate-or-stronger El Niño events have occurred since 1963. Three overlap the US soybean oil futures data I could use, and four overlap Chinese palm oil futures. It is easy to make that look larger. Test twenty-two commodities and you have 264 commodity-events; use monthly returns and you have thousands of rows. None of it creates new El Niño events. The commodities move together and the months inside one event are not independent, so a significance test that treats them as independent is just counting rows, not independent events. Every evaluation therefore holds out a whole event, and every result prints “k of n events” beside the average. Four out of four is encouraging, but it is still only four.',
       },
       {
         type: 'p',
-        text: 'Then there is the date everyone lines events up on, which nobody could have traded. Studies of El Niño align events on the peak, but the peak is only visible after it has passed. In a replay that used only the data available in each month, the rule that confirms a peak, a half-degree fall from the high, fired two to three months after the real peak, and entering on that confirmation did clearly worse on the same events than a simple calendar rule. The system keeps two dates for that reason. The peak may describe history; a trading rule may only use the date an event was detectable, with execution after that information was published. Every input carries both its publication time and the time I captured it. The price result in the first row is anchored on the peak, which makes it a description of history rather than a rule anyone could have followed. The futures result needs its own caveats said out loud: I knew which years were event years before it ran, and subtracting a broad metals index roughly halves the event-year return, which says part of it was a general commodity rally.',
+        text: 'Then there is the date everyone lines events up on, which nobody could have traded. Studies of El Niño align events on the peak, but the peak is only visible after it has passed. In a replay that used only the data available in each month, the rule that confirms a peak, a half-degree fall from the high, fired two to three months after the real peak, and entering on that confirmation did clearly worse on the same events than a simple calendar rule. The system keeps two dates for that reason. The peak is fine for describing history, whereas a trading rule can only act after an event is detectable and the data is actually published. Every input carries both its publication time and the time I captured it. The price result in the first row is anchored on the peak, which makes it a description of history rather than a rule anyone could have followed. The futures result needs its own caveats said out loud: I knew which years were event years before it ran, and subtracting a broad metals index roughly halves the event-year return, which says part of it was a general commodity rally.',
       },
       {
         type: 'p',
-        text: 'With a sample that small, there is one more way to fool yourself: search. Lags, thresholds and feature sets were committed as code and a protocol document before results were pulled. Every specification I tried, including the failures, went into the report appendix. The 2010–2025 history was frozen after several rounds. The two later futures tests were registered in advance and run once each.',
+        text: 'With a sample this small, it is also easy to fool yourself by searching over specifications. Lags, thresholds and feature sets were committed as code and a protocol document before results were pulled. Every specification I tried, including the failures, went into the report appendix. The 2010–2025 history was frozen after several rounds. The two later futures tests were registered in advance and run once each.',
       },
       {
         type: 'p',
-        text: 'What I am watching now is narrow. The evidence card asks for the ocean signal and drought in the growing regions together. The ocean signal is there. Only one of the three regions is dry, so the card says watch. The next scheduled check comes in early January, when final rainfall for September through November is published, and what that check is allowed to change was written down in October, before anyone knows the answer. The 2026–27 event will make the count thirteen. It will not settle the question, and the system is arranged so that nobody, including me, gets to pretend otherwise.',
+        text: 'What I am watching now is narrow. The evidence card asks for the ocean signal and drought in the growing regions together. The ocean signal is there. Only one of the three regions is dry, so the card says watch. The next scheduled check comes in early January, when final rainfall for September through November is published, and what that check is allowed to change was written down in October, before anyone knows the answer. The 2026–27 event will bring the count to thirteen. That still will not settle the question, and the pipeline is set up so neither I nor anyone reading it can pretend it does.',
       },
     ],
     sources: [
@@ -277,11 +277,11 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Split those two scores by slice and the disagreement becomes arithmetic.',
+        text: 'Split those two scores by traffic slice and the problem is plain.',
       },
       {
         type: 'table',
-        caption: 'Illustrative numbers. The slice weights are population shares, not a modeling choice.',
+        caption: 'Example numbers. The slice weights reflect population share rather than a modeling choice.',
         head: ['Slice', 'Share of population', 'Incumbent', 'Candidate'],
         rows: [
           ['Ordinary traffic', '95%', '80%', '83%'],
@@ -295,19 +295,19 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'A precise overall score can conceal an uncertain estimate for a small slice. In an evaluation set of 2,000 items, a 5% slice holds 100. At an accuracy near 55%, the standard error on that slice is about five points; a 95% interval runs roughly ten points either side, wide enough to hide the regression in the table. This is not only a teaching problem. Oakden-Rayner and colleagues named it hidden stratification in medical imaging: models with strong overall scores that failed on clinically important subsets, with gaps above 20% on some of them. The repair is cheap. Oversample the slice so it supports its own estimate, weight back for the population figure, and report both with their intervals.',
+        text: 'A precise overall score can conceal an uncertain estimate for a small slice. In an evaluation set of 2,000 items, a 5% slice holds 100. At an accuracy near 55%, the standard error on that slice is about five points; a 95% interval runs roughly ten points either side, wide enough to hide the regression in the table. This shows up in real systems too. Oakden-Rayner and colleagues called it hidden stratification in medical imaging, where models with strong overall scores failed on clinically important subsets by more than 20%. Fixing the sampling is straightforward: oversample the critical slice so it has its own reliable estimate, reweight back to get the population score, and report both with confidence intervals.',
       },
       {
         type: 'p',
-        text: 'Some failures cannot be seen offline however you sample, because the offline metric is built from what the old system showed people. A recommendation model scored on engagement will happily lean on creators a viewer already likes. That scores well, and it may show the same few creators all night. Engagement per item rises while the session narrows, and the logs cannot tell the two apart. Chaney, Stewart and Engelhardt showed in simulation that training and evaluating on data shaped by an existing recommender makes behavior more uniform without making it more useful, and that it biases the held-out estimate. Garcin and colleagues found the gap live at swissinfo.ch: popular-story recommendations looked best offline and did worst online, while methods that ranked lower offline lifted click-through by up to 35%. The readout therefore needs separate measures for what the main metric cannot see, such as repetition, concentration of supply, and how much scrolling a viewer does before finding something worth watching. They are proxies. They fail in a different direction from the main metric, which is the only reason to keep them.',
+        text: 'Some failures cannot be seen offline however you sample, because the offline metric is built from what the old system showed people. A recommendation model scored on engagement will happily lean on creators a viewer already likes. That scores well, and it may show the same few creators all night. Engagement per item rises while the session narrows, and the logs cannot tell the two apart. Chaney, Stewart and Engelhardt showed in simulation that training and evaluating on data shaped by an existing recommender makes behavior more uniform without making it more useful, and that it biases the held-out estimate. Garcin and colleagues found the gap live at swissinfo.ch: popular-story recommendations looked best offline and did worst online, while methods that ranked lower offline lifted click-through by up to 35%. The readout therefore needs separate measures for what the main metric cannot see, such as repetition, concentration of supply, and how much scrolling a viewer does before finding something worth watching. They are imperfect proxies, and the reason to include them is simply that they break in a different direction from the main metric.',
       },
       {
         type: 'p',
-        text: 'A guardrail only works if it can stop something. One that never blocks a launch is not automatically useless; the risk may not have happened, or the design may already have avoided it. What makes it decoration is having no named failure, no threshold and no consequence, or being so noisy that it could never leave its own interval. Kohavi, Tang and Xu make the same point in their book on online experiments: guardrails exist to catch harm the main metric misses, and they need the power to see harm at a size that would change the decision.',
+        text: 'A guardrail only works if it can stop something. One that never blocks a launch is not automatically useless; the risk may not have happened, or the design may already have avoided it. It only turns into theater when it has no named failure mode, no threshold, and no consequence, or when it is too noisy to ever trigger. Kohavi, Tang and Xu make the same point in their book on online experiments: guardrails exist to catch harm the main metric misses, and they need the power to see harm at a size that would change the decision.',
       },
       {
         type: 'p',
-        text: 'Before anyone reads the results I ask for four things. Name the population and the slices, and say how they differ from the people the launch affects. Say what the candidate is compared against, and whether the comparison holds fixed something the launch will not. Pick one primary metric with its denominator, and say what it cannot see. Give every guardrail a failure mode, a threshold, and what crossing it triggers. “Escalate for discussion” is a consequence. “Note it” is not. None of this makes an offline win worthless. It makes the win a claim about a specific population and a specific outcome, which is the only form anyone can check.',
+        text: 'Before reading an offline readout, I ask for four things: the population and slices (and how they differ from live launch traffic), the baseline and whether it holds anything fixed that the launch will not, one primary metric with its denominator and known blind spots, and guardrails with a failure mode, a threshold, and a real consequence when crossed. “Escalate for review” is a consequence; “note it” is not. Offline wins are still useful once they are framed that way, because then they are concrete claims you can actually check.',
       },
     ],
     sources: [
@@ -335,7 +335,7 @@ const articles: Article[] = [
     body: [
       {
         type: 'p',
-        text: 'Here is a fifteen-second ad. The logo appears in a corner at 0:02. A voiceover says the brand name at 0:06. A call to action appears on screen at 0:12 and is spoken at 0:13. A creative tool will tag all of it, tell you which tags go with better results, and suggest you move the brand earlier. That is three claims stacked on one another, and the evidence thins as you climb.',
+        text: 'Here is a fifteen-second ad. The logo appears in a corner at 0:02. A voiceover says the brand name at 0:06. A call to action appears on screen at 0:12 and is spoken at 0:13. A creative tool will tag all of it, tell you which tags go with better results, and suggest you move the brand earlier. Those are three separate claims stacked together, and each one needs harder evidence than the last.',
       },
       {
         type: 'table',
@@ -353,7 +353,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Tag accuracy is mostly a definition problem, and it has to be measured one tag at a time. Ask two annotators for the first brand appearance in the ad above. One says 0:02, reading the corner logo. The other says 0:06, on the grounds that a logo too small to notice is not an appearance the viewer experiences. Both are being careful. The definition failed, not the people. The repairs are unglamorous: record visual and spoken brand presence as separate fields, tie every tag to a time range and a frame or transcript reference, and keep “absent” and “not detected” as different values. Then report accuracy per tag. A blended accuracy of 91% is compatible with a call-to-action tag at 99% and a first-brand-appearance tag at 62%, and the second is the one every downstream analysis is about to use. Sample size matters as much. Zero errors on a pilot of thirty assets still leaves a 95% upper bound of about 10% on the error rate.',
+        text: 'Tag accuracy is mostly a definition problem, and it has to be measured one tag at a time. Ask two annotators for the first brand appearance in the ad above. One says 0:02, reading the corner logo. The other says 0:06, on the grounds that a logo too small to notice is not an appearance the viewer experiences. Both annotators are being reasonable; the problem is the definition. Fixing it is tedious work: separate visual and spoken brand presence into different fields, anchor every tag to a timestamp and a frame or transcript snippet, and distinguish “absent” from “not detected.” Then report accuracy per tag. A blended accuracy of 91% is compatible with a call-to-action tag at 99% and a first-brand-appearance tag at 62%, and the second is the one every downstream analysis is about to use. Sample size matters as much. Zero errors on a pilot of thirty assets still leaves a 95% upper bound of about 10% on the error rate.',
       },
       {
         type: 'p',
@@ -365,7 +365,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Before I repeat a creative finding, I ask which of the three claims it is. A tag: do I know its agreement, and on how many assets? A prediction: does it beat a baseline that already knows the delivery context? A causal claim: is there a recorded random assignment behind it?',
+        text: 'Before repeating a creative finding, I try to pin down which of the three claims is actually being made. If it is a tagging claim, I want per-tag agreement and sample size. If it is a prediction, I want to see it beat a baseline that already includes delivery context. And if it is a causal claim, I want to see the random assignment behind it.',
       },
     ],
     sources: [
@@ -385,7 +385,7 @@ const articles: Article[] = [
       'An LLM judge that gates a release is a measuring instrument. Two deliberately hard answer pairs show why one score cannot hold grounding and task completion, and how blind human ratings and the disagreements decide what the judge may grade alone.',
     relatedWork: 'enterprise-ai-evaluation',
     tldr: [
-      'An LLM judge that gates a release is a measuring instrument. Agreeing with itself shows consistency, not correctness.',
+      'An LLM judge that gates a release is a measuring instrument, and agreeing with itself only shows consistency, not accuracy.',
       'Judges have known biases. Swapping the order of two answers let one model beat ChatGPT on 66 of 80 questions, and longer answers get rewarded for their length.',
       'Score grounding, task completion and unsupported recommendations separately, compare against blind human ratings, and let the disagreements decide what the judge may grade alone.',
     ],
@@ -396,7 +396,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'Two answer pairs, both written to be hard in the way that matters. Decide which answer in each pair is better before reading on.',
+        text: 'Here are two answer pairs designed to expose where a single score breaks down.',
       },
       {
         type: 'deflist',
@@ -415,7 +415,7 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'The usual defense is that judges agree with people about as often as people agree with each other. Zheng and colleagues found GPT-4 matched human experts about 85% of the time on MT-Bench with ties excluded, against 81% agreement between the humans. I take that result seriously. It is also an average over one benchmark, and later work on when to trust a judge found GPT-4 almost never reaching 80% agreement with people on a subset of Chatbot Arena. An average is exactly the number that hides the two cases above.',
+        text: 'The usual defense is that judges agree with people about as often as people agree with each other. Zheng and colleagues found GPT-4 matched human experts about 85% of the time on MT-Bench with ties excluded, against 81% agreement between the humans. That is a real result, though it is still an average on one benchmark. Later work on when to trust LLM judges found GPT-4 almost never reached 80% agreement with humans on a subset of Chatbot Arena, and an overall average is exactly what hides failures like the two pairs above.',
       },
       {
         type: 'p',
@@ -427,11 +427,11 @@ const articles: Article[] = [
       },
       {
         type: 'p',
-        text: 'The disagreements are the useful output, and their direction tells you what to fix. Where the judge is more generous than people, you are looking at the failures it will let through, usually fluent answers that miss the task. Where it is harsher, the rubric is often underspecified, and two people disagreeing on one item is a reason to rewrite the rubric, not to average them. What you end up with is a decision about which errors the judge may grade alone and which go to a person regardless of score. The “Trust or Escalate” work does the same thing formally: the judge abstains and escalates when its confidence is too low to hold agreement with people above a target. A judge that handles the easy, high-volume cases and escalates the rest is worth having. One trusted everywhere because its overall agreement looked good is a release gate with a hole in it.',
+        text: 'The disagreements between the judge and human raters are where the real signal is, and the direction of those misses tells you what to fix. Where the judge is more generous than people, you are looking at the failures it will let through, usually fluent answers that miss the task. Where it is harsher, the rubric is often underspecified, and two people disagreeing on one item is a reason to rewrite the rubric, not to average them. What you end up with is a decision about which errors the judge may grade alone and which go to a person regardless of score. The “Trust or Escalate” work does the same thing formally: the judge abstains and escalates when its confidence is too low to hold agreement with people above a target. A judge that handles the routine, high-volume cases and escalates uncertain ones is genuinely useful. Trusting it everywhere on the strength of one overall agreement number leaves a hole in the release gate.',
       },
       {
         type: 'p',
-        text: 'Before a judge’s score gates anything, I want to name a failure it is known to miss and say where that failure goes instead. I want to know the human comparison was collected blind, before the judge’s output was visible. I want agreement per dimension, with the model version, prompt and tie-breaking rule recorded. And if the judge and the people disagree next quarter, I want to be able to say whether the model drifted or the rubric was ambiguous all along. The answer pairs above are teaching cases I wrote; this piece reports no judge scores of my own, because a number I had not computed would undercut the argument. Even a small set of carefully written items can reveal disagreements worth investigating; it does not establish the judge’s overall performance.',
+        text: 'Before letting a judge gate a release, I want a few basics written down: at least one failure mode the judge is known to miss (and where those cases go instead), blind human ratings collected before anyone sees the judge’s output, and per-dimension agreement logged alongside the model version, prompt, and tie-breaking rule. That way, if judge and human scores drift apart next quarter, you can tell whether the model changed or the rubric was vague to begin with. The two pairs above are examples I wrote to illustrate the problem, and this post does not report my own judge scores. A small set of hand-picked cases can surface disagreements worth investigating, though it cannot measure overall judge performance.',
       },
     ],
     sources: [
