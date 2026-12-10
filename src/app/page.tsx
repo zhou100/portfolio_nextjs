@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { getPath, getSite, getTestimonials } from '@/lib/portfolio';
+import { getPath, getSite, getTestimonials, type PathStep, type Site } from '@/lib/portfolio';
 import { formatCitations, getTotalCitations } from '@/lib/scholar';
 import { getFeaturedWork, getShowcaseWork, getWorkBySlug } from '@/lib/work';
 import { articleHref, getListedArticles } from '@/lib/writing';
@@ -10,6 +10,58 @@ import Showcase from './components/Work/Showcase';
 import MarketStories from './components/Writing/MarketStories';
 import Papers from './components/Writing/Papers';
 import './home.css';
+
+function buildHomeJsonLd(site: Site, path: PathStep[]) {
+  const siteUrl = new URL('/', site.url).toString();
+  const imageUrl = new URL(site.profileImage, site.url).toString();
+  const sameAs = Object.values(site.social).filter((href): href is string => Boolean(href));
+  const university = path.find((step) => /\bPhD\b/i.test(step.role));
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}#website`,
+        url: siteUrl,
+        name: site.name,
+        publisher: {
+          '@id': `${siteUrl}#person`,
+        },
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${siteUrl}#profilepage`,
+        url: siteUrl,
+        name: site.name,
+        isPartOf: {
+          '@id': `${siteUrl}#website`,
+        },
+        mainEntity: {
+          '@id': `${siteUrl}#person`,
+        },
+      },
+      {
+        '@type': 'Person',
+        '@id': `${siteUrl}#person`,
+        name: site.name,
+        url: siteUrl,
+        image: imageUrl,
+        jobTitle: site.eyebrow,
+        description: site.intro,
+        ...(university
+          ? {
+              alumniOf: {
+                '@type': 'CollegeOrUniversity',
+                name: university.org,
+              },
+            }
+          : {}),
+        ...(sameAs.length ? { sameAs } : {}),
+      },
+    ],
+  };
+}
 
 export default function Home() {
   const site = getSite();
@@ -22,9 +74,16 @@ export default function Home() {
   const articles = getListedArticles().slice(0, 4);
   const lab = getWorkBySlug('creative-evidence-lab');
   const totalCitations = getTotalCitations();
+  const jsonLd = buildHomeJsonLd(site, path);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       <section className="hero">
         <div className="wrap">
           <div className="hero__intro">
