@@ -1,8 +1,34 @@
 {
   "authorId": "1c8nq8EAAAAJ",
-  "updatedAt": null,
-  "totalCitations": null,
-  "hIndex": null,
-  "i10Index": null,
-  "papers": {}
+  "updatedAt": "2026-12-10",
+  "totalCitations": 257,
+  "hIndex": 3,
+  "i10Index": 3,
+  "papers": {
+    "https://doi.org/10.1093/jee/toac196": {
+      "citations": 14,
+      "title": "Sunflower-associated reductions in Varroa mite infestation of honey bee colonies",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=1c8nq8EAAAAJ&pagesize=100&citation_for_view=1c8nq8EAAAAJ:eQOLeE2rZwMC"
+    },
+    "https://onlinelibrary.wiley.com/doi/abs/10.1002/aepp.13214": {
+      "citations": 66,
+      "title": "Machine learning for food security: Principles for transparency and usability",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=1c8nq8EAAAAJ&pagesize=100&citation_for_view=1c8nq8EAAAAJ:Tyk-4Ss8FVUC"
+    },
+    "https://www.sciencedirect.com/science/article/abs/pii/S0305750X19301603": {
+      "citations": 170,
+      "title": "A data-driven approach improves food insecurity crisis prediction",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=1c8nq8EAAAAJ&pagesize=100&citation_for_view=1c8nq8EAAAAJ:d1gkVwhDpl0C"
+    },
+    "https://www.degruyter.com/document/doi/10.1515/jafio-2019-0057/html": {
+      "citations": 3,
+      "title": "Effects of stockholding policy on maize prices: Evidence from Zambia",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=1c8nq8EAAAAJ&pagesize=100&citation_for_view=1c8nq8EAAAAJ:9yKSN-GCB0IC"
+    },
+    "https://farmdocdaily.illinois.edu/2018/09/evaluating-potential-long-run-impacts-of-chinese-tariff-on-us-soybeans.html": {
+      "citations": 3,
+      "title": "Evaluating Potential Long-Run Impacts of Chinese Tariff on US Soybeans",
+      "scholarUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=1c8nq8EAAAAJ&pagesize=100&citation_for_view=1c8nq8EAAAAJ:u-x6o8ySG0sC"
+    }
+  }
 }
