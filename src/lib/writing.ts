@@ -562,6 +562,15 @@ const articles: Article[] = [
 
 const papers: Paper[] = [
   {
+    title: 'Sunflower-associated reductions in Varroa mite infestation of honey bee colonies',
+    authors:
+      'EC Palmer-Young, R Malfi, Y Zhou, B Joyce, H Whitehead, JI Van Wyk, K Baylis, K Grubbs, DL Boncristiani, JD Evans, RE Irwin, LS Adler',
+    publication: 'Journal of Economic Entomology',
+    details: '116 (1), 68–77',
+    year: 2023,
+    href: 'https://doi.org/10.1093/jee/toac196',
+  },
+  {
     title: 'Machine learning for food security: Principles for transparency and usability',
     authors: 'Y Zhou, E Lentz, H Michelson, C Kim, K Baylis',
     publication: 'Applied Economic Perspectives and Policy',
@@ -587,6 +596,14 @@ const papers: Paper[] = [
     year: 2020,
     href: 'https://www.degruyter.com/document/doi/10.1515/jafio-2019-0057/html',
     sourceCode: 'https://github.com/zhou100/JAFIO-FRA-Zambia',
+  },
+  {
+    title: 'Evaluating Potential Long-Run Impacts of Chinese Tariff on US Soybeans',
+    authors: 'Y Zhou, K Baylis, J Coppess, Q Xie',
+    publication: 'farmdoc daily',
+    details: '8 (179)',
+    year: 2018,
+    href: 'https://farmdocdaily.illinois.edu/2018/09/evaluating-potential-long-run-impacts-of-chinese-tariff-on-us-soybeans.html',
   },
 ];
 

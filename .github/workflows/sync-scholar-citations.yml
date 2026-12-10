@@ -1,0 +1,43 @@
+name: Sync Google Scholar citations
+
+on:
+  schedule:
+    # Run at 08:00 UTC on the 1st of each month
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run citation sync tests
+        run: npm test
+
+      - name: Sync Google Scholar citations
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: node scripts/sync-scholar-citations.mjs
+
+      - name: Commit and push updated citations
+        run: |
+          if git diff --quiet -- src/content/scholar-citations.json; then
+            echo "No changes to src/content/scholar-citations.json."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/scholar-citations.json
+          git commit -m "chore: update Google Scholar citations"
+          git push
