@@ -145,11 +145,18 @@ export function parseScholarResponse(payload, localPapers, authorId = DEFAULT_AU
   }
 
   const papers = {};
+  const unmatchedPapers = [];
   for (const paper of localPapers) {
     const norm = normalizeTitle(paper.title);
-    if (!norm) continue;
+    if (!norm) {
+      unmatchedPapers.push(paper.title);
+      continue;
+    }
     const match = byNormalizedTitle.get(norm);
-    if (!match) continue;
+    if (!match) {
+      unmatchedPapers.push(paper.title);
+      continue;
+    }
 
     const entry = {
       citations: match.citations,
@@ -171,7 +178,24 @@ export function parseScholarResponse(payload, localPapers, authorId = DEFAULT_AU
     hIndex,
     i10Index,
     papers,
+    unmatchedPapers,
   };
+}
+
+/**
+ * Emit explicit warnings for any local papers that did not match the Google Scholar response.
+ */
+export function reportUnmatchedPapers(
+  unmatchedPapers,
+  { warn = (message) => console.warn(message), isGitHubActions = Boolean(process.env.GITHUB_ACTIONS) } = {}
+) {
+  for (const title of unmatchedPapers) {
+    if (isGitHubActions) {
+      warn(`::warning::Google Scholar citation sync: unmatched paper "${title}"`);
+    } else {
+      warn(`Warning: unmatched paper in Google Scholar response: "${title}"`);
+    }
+  }
 }
 
 /**
@@ -245,6 +269,8 @@ export async function syncScholarCitations({
   writingPath = DEFAULT_WRITING_PATH,
   fetchImpl = globalThis.fetch,
   now = new Date(),
+  warn = (message) => console.warn(message),
+  isGitHubActions = Boolean(process.env.GITHUB_ACTIONS),
 } = {}) {
   if (!apiKey || !apiKey.trim()) {
     throw new Error('SERPAPI_API_KEY environment variable is required');
@@ -288,16 +314,20 @@ export async function syncScholarCitations({
   }
 
   const parsed = parseScholarResponse(payload, localPapers, authorId);
+  if (parsed.unmatchedPapers.length > 0) {
+    reportUnmatchedPapers(parsed.unmatchedPapers, { warn, isGitHubActions });
+  }
+
   const today = now.toISOString().slice(0, 10);
   const { changed, data } = buildNextCitationsData(existing, parsed, today);
 
   if (!changed) {
-    return { changed: false, data };
+    return { changed: false, data, unmatchedPapers: parsed.unmatchedPapers };
   }
 
   fs.mkdirSync(path.dirname(dataPath), { recursive: true });
   fs.writeFileSync(dataPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-  return { changed: true, data };
+  return { changed: true, data, unmatchedPapers: parsed.unmatchedPapers };
 }
 
 const isMainModule =

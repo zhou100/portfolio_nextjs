@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Run citation sync tests
+        run: npm test
+
       - name: Sync Google Scholar citations
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}

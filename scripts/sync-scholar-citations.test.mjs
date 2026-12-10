@@ -29,6 +29,17 @@ const SAMPLE_PAPERS = [
   },
 ];
 
+const SAMPLE_WRITING_TS = `
+const papers: Paper[] = [
+${SAMPLE_PAPERS.map(
+  (p) => `  {
+    title: '${p.title}',
+    href: '${p.href}',
+  },`
+).join('\n')}
+];
+`;
+
 function makeMockSerpApiResponse(overrides = {}) {
   return {
     cited_by: {
@@ -76,11 +87,20 @@ test('normalizeTitle strips punctuation, case, and extra whitespace', () => {
   assert.equal(normalizeTitle(undefined), '');
 });
 
-test('extractPapersFromWritingTs reads all papers from src/lib/writing.ts', () => {
+test('extractPapersFromWritingTs parses valid paper entries from src/lib/writing.ts', () => {
   const source = fs.readFileSync(DEFAULT_WRITING_PATH, 'utf8');
   const papers = extractPapersFromWritingTs(source);
-  assert.equal(papers.length, 3);
-  assert.deepEqual(papers, SAMPLE_PAPERS);
+  assert.ok(Array.isArray(papers) && papers.length > 0, 'Expected at least one paper');
+
+  const seenHrefs = new Set();
+  for (const paper of papers) {
+    assert.equal(typeof paper.title, 'string');
+    assert.ok(paper.title.trim().length > 0, 'Paper title must be non-empty');
+    assert.equal(typeof paper.href, 'string');
+    assert.ok(paper.href.startsWith('https://'), `Paper href must start with https://: ${paper.href}`);
+    assert.ok(!seenHrefs.has(paper.href), `Duplicate paper href: ${paper.href}`);
+    seenHrefs.add(paper.href);
+  }
 });
 
 test('parseScholarResponse parses metrics, matches normalized titles, and handles singular/null counts', () => {
@@ -91,6 +111,7 @@ test('parseScholarResponse parses metrics, matches normalized titles, and handle
   assert.equal(parsed.hIndex, 3);
   assert.equal(parsed.i10Index, 3);
   assert.equal(Object.keys(parsed.papers).length, 3);
+  assert.deepEqual(parsed.unmatchedPapers, []);
 
   assert.deepEqual(parsed.papers[SAMPLE_PAPERS[0].href], {
     citations: 64,
@@ -138,6 +159,8 @@ test('parseScholarResponse throws on API error, missing totalCitations, or zero 
 test('syncScholarCitations writes on change, skips rewrite when unchanged, and never overwrites on error', async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'scholar-sync-test-'));
   const dataPath = path.join(tmpDir, 'scholar-citations.json');
+  const writingPath = path.join(tmpDir, 'writing.ts');
+  fs.writeFileSync(writingPath, SAMPLE_WRITING_TS, 'utf8');
   const initialData = {
     authorId: DEFAULT_AUTHOR_ID,
     updatedAt: null,
@@ -156,7 +179,7 @@ test('syncScholarCitations writes on change, skips rewrite when unchanged, and n
     const first = await syncScholarCitations({
       apiKey: fakeApiKey,
       dataPath,
-      writingPath: DEFAULT_WRITING_PATH,
+      writingPath,
       now: new Date('2026-12-01T08:00:00Z'),
       fetchImpl: async (url) => {
         assert.match(url, /engine=google_scholar_author/);
@@ -175,7 +198,7 @@ test('syncScholarCitations writes on change, skips rewrite when unchanged, and n
     const second = await syncScholarCitations({
       apiKey: fakeApiKey,
       dataPath,
-      writingPath: DEFAULT_WRITING_PATH,
+      writingPath,
       now: new Date('2027-01-01T08:00:00Z'),
       fetchImpl: async () => ({ ok: true, status: 200, json: async () => mockPayload }),
     });
@@ -189,7 +212,7 @@ test('syncScholarCitations writes on change, skips rewrite when unchanged, and n
         syncScholarCitations({
           apiKey: fakeApiKey,
           dataPath,
-          writingPath: DEFAULT_WRITING_PATH,
+          writingPath,
           now: new Date('2027-02-01T08:00:00Z'),
           fetchImpl: async (url) => {
             throw new Error(`Network failure for ${url}`);
@@ -209,12 +232,77 @@ test('syncScholarCitations writes on change, skips rewrite when unchanged, and n
         syncScholarCitations({
           apiKey: fakeApiKey,
           dataPath,
-          writingPath: DEFAULT_WRITING_PATH,
+          writingPath,
           fetchImpl: async () => ({ ok: false, status: 429 }),
         }),
       /HTTP 429/
     );
     assert.equal(fs.readFileSync(dataPath, 'utf8'), rawBeforeSecond);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('parseScholarResponse and syncScholarCitations warn explicitly when only some papers match', async () => {
+  const partialResponse = makeMockSerpApiResponse({
+    articles: [
+      {
+        title: SAMPLE_PAPERS[0].title,
+        link: 'https://scholar.google.com/citations?view_op=view_citation&citation_for_view=1',
+        cited_by: { value: 64 },
+      },
+      {
+        title: SAMPLE_PAPERS[1].title,
+        link: 'https://scholar.google.com/citations?view_op=view_citation&citation_for_view=2',
+        cited_by: { value: 117 },
+      },
+    ],
+  });
+
+  const parsed = parseScholarResponse(partialResponse, SAMPLE_PAPERS, DEFAULT_AUTHOR_ID);
+  assert.equal(Object.keys(parsed.papers).length, 2);
+  assert.deepEqual(parsed.unmatchedPapers, [SAMPLE_PAPERS[2].title]);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'scholar-partial-test-'));
+  const dataPath = path.join(tmpDir, 'scholar-citations.json');
+  const writingPath = path.join(tmpDir, 'writing.ts');
+  fs.writeFileSync(writingPath, SAMPLE_WRITING_TS, 'utf8');
+  const warnings = [];
+  const ghaWarnings = [];
+
+  try {
+    const result = await syncScholarCitations({
+      apiKey: 'test_key',
+      dataPath,
+      writingPath,
+      now: new Date('2026-12-01T08:00:00Z'),
+      fetchImpl: async () => ({ ok: true, status: 200, json: async () => partialResponse }),
+      warn: (msg) => warnings.push(msg),
+      isGitHubActions: false,
+    });
+
+    assert.equal(result.changed, true);
+    assert.deepEqual(result.unmatchedPapers, [SAMPLE_PAPERS[2].title]);
+    assert.equal(warnings.length, 1);
+    assert.ok(warnings[0].includes(SAMPLE_PAPERS[2].title));
+
+    const saved = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    assert.equal('unmatchedPapers' in saved, false);
+
+    // Also verify GitHub Actions ::warning:: annotation format
+    await syncScholarCitations({
+      apiKey: 'test_key',
+      dataPath,
+      writingPath,
+      now: new Date('2026-12-02T08:00:00Z'),
+      fetchImpl: async () => ({ ok: true, status: 200, json: async () => partialResponse }),
+      warn: (msg) => ghaWarnings.push(msg),
+      isGitHubActions: true,
+    });
+
+    assert.equal(ghaWarnings.length, 1);
+    assert.match(ghaWarnings[0], /^::warning::/);
+    assert.ok(ghaWarnings[0].includes(SAMPLE_PAPERS[2].title));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
